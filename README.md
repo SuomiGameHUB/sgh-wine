@@ -1,18 +1,18 @@
 # sgh-wine
 
-Wine builds that the SGH Arkku game launcher downloads to run Windows games on Linux.
+Wine-versiot, jotka SGH Arkku -pelikäynnistin lataa, kun se käynnistää Windows-pelejä Linuxissa.
 
-Both builds are Kron4ek's portable builds of Wine 11.22 (https://github.com/Kron4ek/Wine-Builds, release 11.22), with only the files Wine needs at run time (`bin/wine`, `bin/wineserver`, `lib/` without static libraries, `share/wine/`). Nothing in Wine itself is changed.
+Molemmat versiot ovat Kron4ekin valmiita Wine 11.22 -käännöksiä (https://github.com/Kron4ek/Wine-Builds, julkaisu 11.22). Niistä on otettu mukaan vain ne tiedostot, joita Wine tarvitsee ajon aikana (`bin/wine`, `bin/wineserver`, `lib/` ilman staattisia kirjastoja ja `share/wine/`). Wineen itseensä ei ole tehty muutoksia.
 
-## Files (release `wine-11.22`)
+## Tiedostot (julkaisu `wine-11.22`)
 
-- `sgh-wine-11.22-wow64-1.zip`: from `wine-11.22-amd64-wow64.tar.xz`. Runs 32-bit and 64-bit Windows programs and needs no 32-bit libraries on the system.
-- `sgh-wine-11.22-full-1.zip`: from `wine-11.22-amd64.tar.xz`, which has Wine's 16-bit loader, plus `lib32/`: the 32-bit shared libraries the loader needs, taken unchanged from Debian 12 (bookworm) i386 packages. `lib32/SOURCES.txt` names every package, version and SHA-256, and each package's copyright file sits beside it as `copyright-<package>`. The launcher writes the path of `lib32/ld-linux.so.2` into the loader's interpreter field when it unpacks the build.
-- `wine-11.22-source.tar.xz`: the complete source of Wine 11.22, as published by WineHQ.
+- `sgh-wine-11.22-wow64-1.zip`: tehty tiedostosta `wine-11.22-amd64-wow64.tar.xz`. Ajaa 32- ja 64-bittisiä Windows-ohjelmia, eikä koneelle tarvitse asentaa 32-bittisiä kirjastoja.
+- `sgh-wine-11.22-full-1.zip`: tehty tiedostosta `wine-11.22-amd64.tar.xz`, jossa on Winen 16-bittisten ohjelmien lataaja. Lisäksi kansiossa `lib32/` ovat lataajan tarvitsemat 32-bittiset kirjastot muuttamattomina Debian 12:n (bookworm) i386-paketeista. Tiedosto `lib32/SOURCES.txt` luettelee jokaisen paketin, sen version ja SHA-256-tarkisteen, ja jokaisen paketin tekijänoikeustiedosto on sen vieressä nimellä `copyright-<paketti>`. Käynnistin kirjoittaa purkaessaan tiedoston `lib32/ld-linux.so.2` polun lataajan tulkkikenttään.
+- `wine-11.22-source.tar.xz`: Wine 11.22:n koko lähdekoodi sellaisena kuin WineHQ sen julkaisee.
 
-## Licences and source
+## Lisenssit ja lähdekoodi
 
-- Wine is under the GNU Lesser General Public License 2.1 or later. Its source is `wine-11.22-source.tar.xz` in the same release, and at https://dl.winehq.org/wine/source/11.x/.
-- The Debian libraries are under their own free licences, given in each `copyright-<package>` file. The source of every package version named in `lib32/SOURCES.txt` is available from the Debian snapshot archive, https://snapshot.debian.org/package/<source package>/<version>/.
+- Wine on GNU Lesser General Public License 2.1 -lisenssin (tai sen myöhemmän version) alainen. Sen lähdekoodi on samassa julkaisussa tiedostona `wine-11.22-source.tar.xz` ja osoitteessa https://dl.winehq.org/wine/source/11.x/.
+- Debianin kirjastoilla on omat vapaat lisenssinsä, jotka kerrotaan kunkin paketin `copyright-<paketti>`-tiedostossa. Jokaisen tiedostossa `lib32/SOURCES.txt` mainitun pakettiversion lähdekoodi on saatavilla Debianin arkistosta osoitteesta https://snapshot.debian.org/package/<lähdepaketti>/<versio>/.
 
-A published file is never replaced. A new build gets a new file name.
+Julkaistua tiedostoa ei koskaan korvata. Uusi versio saa uuden tiedostonimen.
